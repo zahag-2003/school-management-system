@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold text-algeria-green mb-6">التقارير والإحصائيات</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div><h3 class="text-xl font-bold mb-4">إحصائيات الحضور الأسبوعية</h3><div class="space-y-3">{% for stat in attendance_stats %}<div class="border rounded p-3"><div class="flex justify-between mb-2"><span class="font-bold">{{ stat.date }}</span><span>الإجمالي: {{ stat.total }}</span></div><div class="flex gap-2"><div class="flex-1 bg-green-100 rounded-full h-8 overflow-hidden"><div class="bg-green-500 h-full flex items-center justify-center text-white text-sm" style="width: {{ (stat.present / stat.total * 100) if stat.total > 0 else 0 }}%">{{ stat.present }} حاضر</div></div><div class="flex-1 bg-red-100 rounded-full h-8 overflow-hidden"><div class="bg-red-500 h-full flex items-center justify-center text-white text-sm" style="width: {{ (stat.absent / stat.total * 100) if stat.total > 0 else 0 }}%">{{ stat.absent }} غائب</div></div></div></div>{% endfor %}</div></div>
+    <div><h3 class="text-xl font-bold mb-4">التلاميذ المتغيبين بكثرة</h3><div class="space-y-3">{% for absence in frequent_absences %}<div class="border rounded p-3 bg-yellow-50"><div class="flex justify-between"><span class="font-bold">{{ absence.name }}</span><span class="text-red-600">غاب {{ absence.absences }} مرة</span></div><p class="text-sm text-gray-600">القسم: {{ absence.class }}</p></div>{% endfor %}</div>{% if frequent_absences|length == 0 %}<div class="text-center py-8 text-gray-500"><p>لا يوجد تلاميذ متغيبين بكثرة</p></div>{% endif %}</div>
+</div>
+{% endblock %}

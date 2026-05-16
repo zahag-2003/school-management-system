@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-algeria-green">تسجيل الحضور والغياب</h2>
+    <div class="text-gray-600">التاريخ: {{ today }}</div>
+</div>
+<form method="POST" action="{{ url_for('teacher.mark_attendance') if session.role == 'teacher' else url_for('supervisor.mark_attendance') }}">
+    <input type="hidden" name="date" value="{{ today }}">
+    <div class="space-y-4">
+        {% for student in students %}
+        <div class="flex items-center justify-between p-4 border rounded-lg">
+            <div><span class="font-bold">{{ student.name }}</span><span class="text-sm text-gray-600 mr-2">{{ student.class }}</span></div>
+            <div class="flex space-x-4 space-x-reverse">
+                <label class="flex items-center"><input type="radio" name="student_{{ student.id }}" value="present" {% if attendance_data[student.id] == 'present' %}checked{% endif %} class="ml-2"><span class="text-green-600">حاضر</span></label>
+                <label class="flex items-center"><input type="radio" name="student_{{ student.id }}" value="absent" {% if attendance_data[student.id] == 'absent' %}checked{% endif %} class="ml-2"><span class="text-red-600">غائب</span></label>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="mt-6"><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg w-full md:w-auto">حفظ الحضور</button></div>
+</form>
+{% endblock %}

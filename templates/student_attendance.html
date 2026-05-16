@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-algeria-green">سجل الحضور والغياب</h2>
+        <div class="text-gray-600">آخر 30 يوم</div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-green-100 rounded-lg p-4 text-center">
+            <p class="text-2xl font-bold text-green-700">{{ present_days }}</p>
+            <p class="text-gray-600">أيام حضور</p>
+        </div>
+        <div class="bg-red-100 rounded-lg p-4 text-center">
+            <p class="text-2xl font-bold text-red-700">{{ absent_days }}</p>
+            <p class="text-gray-600">أيام غياب</p>
+        </div>
+        <div class="bg-blue-100 rounded-lg p-4 text-center">
+            <p class="text-2xl font-bold text-blue-700">{{ total_days }}</p>
+            <p class="text-gray-600">إجمالي الأيام</p>
+        </div>
+        <div class="bg-purple-100 rounded-lg p-4 text-center">
+            <p class="text-2xl font-bold text-purple-700">{{ "%.1f"|format(present_rate) }}%</p>
+            <p class="text-gray-600">نسبة الحضور</p>
+        </div>
+    </div>
+
+    <!-- Attendance Chart -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold mb-4">تفاصيل الحضور</h3>
+        <div class="space-y-2 max-h-96 overflow-y-auto">
+            {% for att in attendance %}
+            <div class="flex justify-between items-center p-3 border rounded {% if att.status == 'present' %}bg-green-50{% else %}bg-red-50{% endif %}">
+                <span class="font-bold">{{ att.date }}</span>
+                <span class="flex items-center gap-2">
+                    {% if att.status == 'present' %}
+                    <span class="text-green-600">✅ حاضر</span>
+                    {% else %}
+                    <span class="text-red-600">❌ غائب</span>
+                    {% endif %}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Performance Message -->
+    {% if present_rate < 75 %}
+    <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 rounded">
+        <div class="flex items-center">
+            <div class="text-2xl mr-3">⚠️</div>
+            <div>
+                <p class="font-bold">نسبة الحضور أقل من 75%</p>
+                <p class="text-sm">يرجى الحرص على الانتظام في الحضور لتحقيق أفضل النتائج الدراسية</p>
+            </div>
+        </div>
+    </div>
+    {% elif present_rate >= 90 %}
+    <div class="bg-green-100 border-l-4 border-green-500 p-4 rounded">
+        <div class="flex items-center">
+            <div class="text-2xl mr-3">🎉</div>
+            <div>
+                <p class="font-bold">ممتاز! نسبة حضورك ممتازة</p>
+                <p class="text-sm">حافظ على هذا المستوى الرائع من الالتزام</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

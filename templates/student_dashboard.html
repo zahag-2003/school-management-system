@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Welcome Section -->
+    <div class="bg-gradient-to-r from-algeria-green to-algeria-red text-white rounded-xl p-6">
+        <div class="flex items-center gap-4">
+            <div class="text-6xl">👨‍🎓</div>
+            <div>
+                <h1 class="text-2xl font-bold">مرحباً {{ student.name }}</h1>
+                <p class="text-lg opacity-90">القسم: {{ student.class }}</p>
+                <p class="text-sm opacity-80">الأستاذ المسؤول: {{ student.teacher_name or 'غير محدد' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-green-100 rounded-xl p-6 text-center">
+            <div class="text-3xl mb-2">✅</div>
+            <p class="text-gray-600 text-sm">نسبة الحضور</p>
+            <p class="text-2xl font-bold text-green-700">{{ "%.1f"|format(present_rate) }}%</p>
+        </div>
+        <div class="bg-blue-100 rounded-xl p-6 text-center">
+            <div class="text-3xl mb-2">📚</div>
+            <p class="text-gray-600 text-sm">عدد التقييمات</p>
+            <p class="text-2xl font-bold text-blue-700">{{ evaluations|length }}</p>
+        </div>
+        <div class="bg-yellow-100 rounded-xl p-6 text-center">
+            <div class="text-3xl mb-2">⭐</div>
+            <p class="text-gray-600 text-sm">ملاحظات إيجابية</p>
+            <p class="text-2xl font-bold text-yellow-700">{{ behavior_notes|selectattr('note_type', 'equalto', 'positive')|list|length }}</p>
+        </div>
+        <div class="bg-purple-100 rounded-xl p-6 text-center">
+            <div class="text-3xl mb-2">📅</div>
+            <p class="text-gray-600 text-sm">أيام الدراسة</p>
+            <p class="text-2xl font-bold text-purple-700">{{ attendance_stats.total or 0 }}</p>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="{{ url_for('student.card') }}" class="bg-white border-2 border-algeria-green rounded-lg p-4 text-center hover:shadow-lg transition">
+            <div class="text-3xl mb-2">🪪</div>
+            <p class="font-bold text-algeria-green">بطاقتي</p>
+        </a>
+        <a href="{{ url_for('student.attendance') }}" class="bg-white border-2 border-blue-500 rounded-lg p-4 text-center hover:shadow-lg transition">
+            <div class="text-3xl mb-2">📋</div>
+            <p class="font-bold text-blue-500">سجل الحضور</p>
+        </a>
+        <a href="{{ url_for('student.evaluations') }}" class="bg-white border-2 border-green-500 rounded-lg p-4 text-center hover:shadow-lg transition">
+            <div class="text-3xl mb-2">📊</div>
+            <p class="font-bold text-green-500">نتائجي</p>
+        </a>
+        <a href="{{ url_for('student.timetable') }}" class="bg-white border-2 border-orange-500 rounded-lg p-4 text-center hover:shadow-lg transition">
+            <div class="text-3xl mb-2">⏰</div>
+            <p class="font-bold text-orange-500">الجدول الدراسي</p>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Recent Attendance -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-bold text-algeria-green mb-4">آخر 7 أيام حضور</h3>
+            <div class="flex justify-around">
+                {% for att in recent_attendance %}
+                <div class="text-center">
+                    <div class="text-sm text-gray-600">{{ att.date[5:10] }}</div>
+                    <div class="text-3xl mt-2">
+                        {% if att.status == 'present' %}✅{% else %}❌{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Recent Notes -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-bold text-algeria-green mb-4">آخر الملاحظات</h3>
+            {% if behavior_notes %}
+                {% for note in behavior_notes[:3] %}
+                <div class="border-b py-2">
+                    <div class="flex justify-between">
+                        <span class="font-bold">
+                            {% if note.note_type == 'positive' %}✅{% elif note.note_type == 'negative' %}⚠️{% else %}📢{% endif %}
+                            {{ note.teacher_name }}
+                        </span>
+                        <span class="text-sm text-gray-500">{{ note.note_date }}</span>
+                    </div>
+                    <p class="text-gray-700 text-sm mt-1">{{ note.note_text }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-gray-500 text-center">لا توجد ملاحظات</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Recent Evaluations -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-xl font-bold text-algeria-green mb-4">آخر التقييمات</h3>
+        <div class="overflow-x-auto">
+            <table class="min-w-full">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="px-4 py-2 text-right">المادة</th>
+                        <th class="px-4 py-2 text-right">نوع التقييم</th>
+                        <th class="px-4 py-2 text-right">النتيجة</th>
+                        <th class="px-4 py-2 text-right">التاريخ</th>
+                        <th class="px-4 py-2 text-right">الملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for eval in evaluations[:5] %}
+                    <tr class="border-b">
+                        <td class="px-4 py-2">{{ eval.subject }}</td>
+                        <td class="px-4 py-2">{{ eval.evaluation_type }}</td>
+                        <td class="px-4 py-2">
+                            <span class="font-bold {% if eval.score/eval.max_score*20 >= 10 %}text-green-600{% else %}text-red-600{% endif %}">
+                                {{ eval.score }}/{{ eval.max_score }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-2">{{ eval.evaluation_date }}</td>
+                        <td class="px-4 py-2 text-sm">{{ eval.comment or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

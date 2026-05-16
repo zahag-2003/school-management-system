@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <h2 class="text-2xl font-bold text-algeria-green">نتائجي الدراسية</h2>
+
+    <!-- Averages by Subject -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for subject, avg in averages.items() %}
+        <div class="bg-white rounded-lg shadow p-4 border-r-4 border-algeria-green">
+            <h3 class="font-bold text-lg">{{ subject }}</h3>
+            <div class="mt-2">
+                <div class="flex justify-between text-sm mb-1">
+                    <span>المعدل</span>
+                    <span class="font-bold">{{ "%.2f"|format(avg) }}/20</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-algeria-green h-2 rounded-full" style="width: {{ (avg/20*100) }}%"></div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- All Evaluations -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-xl font-bold mb-4">جميع التقييمات</h3>
+        <div class="overflow-x-auto">
+            <table class="min-w-full">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="px-4 py-2 text-right">المادة</th>
+                        <th class="px-4 py-2 text-right">نوع التقييم</th>
+                        <th class="px-4 py-2 text-right">النتيجة</th>
+                        <th class="px-4 py-2 text-right">التاريخ</th>
+                        <th class="px-4 py-2 text-right">الأستاذ</th>
+                        <th class="px-4 py-2 text-right">الملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for eval in evaluations %}
+                    <tr class="border-b">
+                        <td class="px-4 py-2 font-bold">{{ eval.subject }}</td>
+                        <td class="px-4 py-2">{{ eval.evaluation_type }}</td>
+                        <td class="px-4 py-2">
+                            <span class="font-bold {% if eval.score/eval.max_score*20 >= 10 %}text-green-600{% else %}text-red-600{% endif %}">
+                                {{ eval.score }}/{{ eval.max_score }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-2">{{ eval.evaluation_date }}</td>
+                        <td class="px-4 py-2">{{ eval.teacher_name }}</td>
+                        <td class="px-4 py-2 text-sm">{{ eval.comment or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

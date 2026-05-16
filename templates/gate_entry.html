@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto">
+    <h2 class="text-2xl font-bold text-algeria-green mb-6 text-center">تسجيل دخول التلاميذ</h2>
+    <form method="POST">
+        <div><label class="block text-gray-700 mb-2">اختر التلميذ</label><select name="student_id" required class="w-full px-4 py-2 border rounded-lg"><option value="">-- اختر التلميذ --</option>{% for student in students %}<option value="{{ student.id }}">{{ student.name }} - {{ student.class }}</option>{% endfor %}</select></div>
+        <button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg w-full text-lg mt-4">🚪 تسجيل دخول</button>
+    </form>
+    <div class="mt-8 text-center text-gray-600"><p>⏰ الوقت الحالي: {{ now.strftime('%H:%M:%S') }}</p><p class="text-sm mt-2">📅 التاريخ: {{ now.strftime('%Y-%m-%d') }}</p></div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h2 class="text-2xl font-bold text-algeria-green mb-6">ملفي الشخصي</h2>
+
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex flex-col md:flex-row gap-8">
+            <div class="text-center">
+                <div class="w-32 h-32 bg-gradient-to-br from-algeria-green to-algeria-red rounded-full mx-auto flex items-center justify-center">
+                    <span class="text-6xl">👨‍🎓</span>
+                </div>
+                <p class="mt-2 text-sm text-gray-500">رقم التسجيل: {{ student.id }}</p>
+            </div>
+
+            <div class="flex-1">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-gray-600 text-sm">الاسم الكامل</p>
+                        <p class="font-bold text-lg">{{ student.name }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 text-sm">القسم</p>
+                        <p class="font-bold text-lg">{{ student.class }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 text-sm">الأستاذ المسؤول</p>
+                        <p class="font-bold">{{ student.teacher_name or 'غير محدد' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 text-sm">هاتف الولي</p>
+                        <p class="font-bold">{{ student.parent_phone }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 text-sm">تاريخ التسجيل</p>
+                        <p class="font-bold">{{ student.created_at[:10] if student.created_at else '-' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t text-center text-gray-500 text-sm">
+            <p>للتواصل مع الإدارة: الاتصال على الرقم الرسمي للمؤسسة</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

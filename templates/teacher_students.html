@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold text-algeria-green mb-6">تلاميذي</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for student in students %}
+    <div class="border rounded-lg p-4">
+        <h3 class="text-lg font-bold text-algeria-green">{{ student.name }}</h3>
+        <p class="text-sm text-gray-600">القسم: {{ student.class }}</p>
+        <p class="text-sm text-gray-600">📞 {{ student.parent_phone }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% if students|length == 0 %}<div class="text-center py-12"><p class="text-gray-500">لا يوجد تلاميذ مسجلين لديك حالياً</p></div>{% endif %}
+{% endblock %}

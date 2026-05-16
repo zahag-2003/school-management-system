@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-algeria-green">إدارة التلاميذ</h2>
+    <a href="{{ url_for('admin.create_student') }}" class="btn-primary text-white px-4 py-2 rounded-lg">+ إضافة تلميذ</a>
+</div>
+<div class="overflow-x-auto">
+    <table class="min-w-full bg-white">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="px-6 py-3 text-right">الاسم</th>
+                <th class="px-6 py-3 text-right">القسم</th>
+                <th class="px-6 py-3 text-right">هاتف الولي</th>
+                <th class="px-6 py-3 text-right">الأستاذ</th>
+                <th class="px-6 py-3 text-right">البطاقة</th>
+                <th class="px-6 py-3 text-right">الإجراءات</th>
+             </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr class="border-b">
+                <td class="px-6 py-4">{{ student.name }}</td>
+                <td class="px-6 py-4">{{ student.class }}</td>
+                <td class="px-6 py-4">{{ student.parent_phone }}</td>
+                <td class="px-6 py-4">{{ student.teacher_name or 'غير محدد' }}</td>
+                <td class="px-6 py-4">
+                    <a href="{{ url_for('student_card.generate_card', student_id=student.id) }}" 
+                       class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">
+                        🪪 بطاقة
+                    </a>
+                </td>
+                <td class="px-6 py-4">
+                    <a href="{{ url_for('admin.delete_student', student_id=student.id) }}" 
+                       class="text-red-600 hover:text-red-800" onclick="return confirm('هل أنت متأكد؟')">حذف</a>
+                </td>
+             </tr>
+            {% endfor %}
+        </tbody>
+     </table>
+</div>
+{% endblock %}

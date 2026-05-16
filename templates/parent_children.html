@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold text-algeria-green mb-6">أبنائي</h2>
+<div class="space-y-6">
+    {% for child in children %}
+    <div class="border rounded-lg p-6">
+        <div class="flex justify-between items-start">
+            <div><h3 class="text-xl font-bold text-algeria-green">{{ child.name }}</h3><p class="text-gray-600">القسم: {{ child.class }}</p></div>
+            <a href="{{ url_for('parent.child_detail', child_id=child.id) }}" class="btn-primary text-white px-4 py-2 rounded-lg text-sm">عرض التفاصيل</a>
+        </div>
+        <div class="mt-4"><h4 class="font-bold">آخر 5 أيام حضور:</h4><div class="flex gap-2 flex-wrap mt-2">{% for att in child.attendance[:5] %}<div class="px-3 py-1 rounded {% if att.status == 'present' %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">{{ att.date }}: {% if att.status == 'present' %}حاضر{% else %}غائب{% endif %}</div>{% endfor %}</div></div>
+    </div>
+    {% endfor %}
+</div>
+{% if children|length == 0 %}<div class="text-center py-12"><p class="text-gray-500">لا يوجد أبناء مسجلين برقم هاتفك</p></div>{% endif %}
+{% endblock %}

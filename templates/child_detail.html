@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-6"><a href="{{ url_for('parent.children') }}" class="text-algeria-green">← العودة</a></div>
+<div class="border-b pb-4 mb-6"><h2 class="text-3xl font-bold text-algeria-green">{{ child.name }}</h2><p class="text-gray-600">القسم: {{ child.class }}</p></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div><h3 class="text-xl font-bold mb-4">سجل الحضور</h3><div class="space-y-2 max-h-96 overflow-y-auto">{% for att in attendance %}<div class="flex justify-between p-3 border rounded {% if att.status == 'present' %}bg-green-50{% else %}bg-red-50{% endif %}"><span>{{ att.date }}</span><span class="font-bold {% if att.status == 'present' %}text-green-600{% else %}text-red-600{% endif %}">{% if att.status == 'present' %}✅ حاضر{% else %}❌ غائب{% endif %}</span></div>{% endfor %}</div></div>
+    <div><h3 class="text-xl font-bold mb-4">سجل الدخول والخروج</h3><div class="space-y-2 max-h-96 overflow-y-auto">{% for log in gate_logs %}<div class="p-3 border rounded"><div class="flex justify-between"><span>📅 {{ log.entry_time[:10] }}</span><span>⏰ {{ log.entry_time[11:16] }}</span></div><div class="mt-2"><span class="text-green-600">دخول: {{ log.entry_time[11:16] }}</span>{% if log.exit_time %}<span class="text-red-600 mr-4">خروج: {{ log.exit_time[11:16] }}</span>{% else %}<span class="text-yellow-600 mr-4">لم يخرج بعد</span>{% endif %}</div></div>{% endfor %}</div></div>
+</div>
+{% endblock %}

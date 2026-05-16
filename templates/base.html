@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>نظام تسيير المؤسسة التربوية - School DZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+        * { font-family: 'Tajawal', sans-serif; }
+        .bg-algeria-green { background-color: #006233; }
+        .bg-algeria-red { background-color: #D21034; }
+        .text-algeria-green { color: #006233; }
+        .text-algeria-red { color: #D21034; }
+        .btn-primary { background-color: #006233; transition: all 0.3s ease; }
+        .btn-primary:hover { background-color: #004a26; transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    {% if session.user_id %}
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-3">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="text-2xl font-bold text-algeria-green">School DZ</div>
+                    <div class="hidden md:flex space-x-4 space-x-reverse">
+                        <a href="{{ url_for('dashboard') }}" class="text-gray-700 hover:text-algeria-green">الرئيسية</a>
+                        {% if session.role == 'admin' %}
+                            <a href="{{ url_for('admin.users') }}">المستخدمين</a>
+                            <a href="{{ url_for('admin.students') }}">التلاميذ</a>
+                        {% elif session.role == 'teacher' %}
+                            <a href="{{ url_for('teacher.attendance') }}">الحضور</a>
+                            <a href="{{ url_for('teacher.students') }}">تلاميذي</a>
+                        {% elif session.role == 'director' %}
+                            <a href="{{ url_for('director.reports') }}">التقارير</a>
+                        {% elif session.role == 'supervisor' %}
+                            <a href="{{ url_for('supervisor.attendance') }}">الحضور</a>
+                        {% elif session.role == 'parent' %}
+                            <a href="{{ url_for('parent.children') }}">أبنائي</a>
+                        {% elif session.role == 'accountant' %}
+                            <a href="{{ url_for('accountant.fees') }}">الرسوم</a>
+                        {% elif session.role == 'gatekeeper' %}
+                            <a href="{{ url_for('gatekeeper.entry') }}">تسجيل دخول</a>
+                            <a href="{{ url_for('gatekeeper.exit') }}">تسجيل خروج</a>
+                            <a href="{{ url_for('gatekeeper.logs') }}">السجلات</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <span class="text-sm text-gray-600">{{ session.full_name }}</span>
+                    <span class="text-xs bg-algeria-green text-white px-2 py-1 rounded">{{ session.role }}</span>
+                    <a href="{{ url_for('auth.logout') }}" class="bg-algeria-red text-white px-4 py-2 rounded-lg text-sm">تسجيل خروج</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div class="container mx-auto px-4 py-6">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-4 rounded-lg {% if category == 'success' %}bg-green-100 text-green-700 border border-green-300{% elif category == 'error' %}bg-red-100 text-red-700 border border-red-300{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>نظام داخلي لإدارة المؤسسات التربوية - {{ now.year }}</p>
+            <p class="text-sm text-gray-400 mt-2">School DZ Management System</p>
+        </div>
+    </footer>
+</body>
+</html>
